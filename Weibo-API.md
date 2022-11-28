@@ -45,3 +45,14 @@ Sometimes only a snippet of the full text is returned. A snippet ends with an an
 When a user clicks on "全文", a request is sent to `https://m.weibo.cn/statuses/extend?id=xxxxxxxxxxxxxxxx` where `id=` is the post ID. Its response looks like this:
 
 ![weibo-read-more-full-response](https://user-images.githubusercontent.com/25865675/204211741-10539303-c47a-4ff7-86c6-d669108883f0.png)
+
+
+
+# Comments
+
+Comments are fetched when you click on a post. They're fetched from this endpoint: `https://m.weibo.cn/comments/hotflow?id=xxxxxxxxxxxxxxxx&mid=xxxxxxxxxxxxxxxx&max_id_type=0`. `id=` and `mid=` both refer to the post ID.
+
+Its response looks like this:
+
+![comment-response](https://user-images.githubusercontent.com/25865675/204214563-0ebc5844-9fd8-488a-ad47-13038743b975.png)
+
