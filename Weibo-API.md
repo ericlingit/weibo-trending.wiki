@@ -56,3 +56,96 @@ Its response looks like this:
 
 ![comment-response](https://user-images.githubusercontent.com/25865675/204214563-0ebc5844-9fd8-488a-ad47-13038743b975.png)
 
+Each response returns 20 comments. Each comment is nested in `data(object)/data(array)/(objects)`.
+
+A comment with no replies has `"comment": false` attribute.
+
+A comment with replies has `"comment": [{...}, {...}, ...]` attribute. Each object in the list has the same structure as the parent comment. Example:
+
+```json
+{
+    "created_at": "Mon Nov 28 07:24:52 +0800 2022",
+    "id": "4840679924304188",
+    // snip
+    "comments": [
+        {
+            "created_at": "Mon Nov 28 07:27:04 +0800 2022",
+            "id": "4840680479000694",
+            "rootid": "4840679924304188",
+            "rootidstr": "4840679924304188",
+            "floor_number": 0,
+            "text": "您说的对",
+            "disable_reply": 0,
+            "is_mblog_author": true,
+            "restrictOperate": 0,
+            "source": "来自北京",
+            "comment_badge": [
+                {
+                    "pic_url": "https://h5.sinaimg.cn/upload/1007/25/2019/05/17/feed_icon_poster_identity133low.png",
+                    "name": "blogger",
+                    "length": 1.33,
+                    "actionlog": {
+                        "act_code": "3671",
+                        "ext": "status:author"
+                    },
+                    "scheme": "https://kefu.weibo.com/faqdetail?id=20848"
+                }
+            ],
+            "user": {
+                // snip
+            },
+            "mid": "4840680479000694",
+            "readtimetype": "comment",
+            "gid": 4840680479000694,
+            "match_ai_play_picture": false,
+            "shouldShowColon": 1,
+            "bid": "Mh4hFBLuu"
+        },
+        {
+            "created_at": "Mon Nov 28 12:40:44 +0800 2022",
+            "id": "4840759419732493",
+            "rootid": "4840679924304188",
+            "rootidstr": "4840679924304188",
+            "floor_number": 0,
+            "text": "您的这条评论真可笑👎",
+            "disable_reply": 0,
+            "restrictOperate": 0,
+            "source": "来自北京",
+            "user": {
+                // snip
+            },
+            "mid": "4840759419732493",
+            "readtimetype": "comment",
+            "gid": 4840759419732493,
+            "match_ai_play_picture": false,
+            "shouldShowColon": 1,
+            "bid": "Mh6kZEPRH"
+        }
+    ],
+    // snip
+},
+```
+
+A comment with embedded images has a `"pic": {...}` attribute. Example:
+
+```json
+"pic": {
+    "pid": "86e789e9gy1h8itvd2h7gj21400u0wmf",
+    "url": "https://wx4.sinaimg.cn/orj360/86e789e9gy1h8itvd2h7gj21400u0wmf.jpg",
+    "size": "orj360",
+    "geo": {
+        "width": 360,
+        "height": 270,
+        "croped": false
+    },
+    "large": {
+        "size": "large",
+        "url": "https://wx4.sinaimg.cn/large/86e789e9gy1h8itvd2h7gj21400u0wmf.jpg",
+        "geo": {
+            "width": "1440",
+            "height": "1080",
+            "croped": false
+        }
+    }
+},
+```
