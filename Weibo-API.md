@@ -60,7 +60,7 @@ Each response returns 20 comments. Each comment is nested in `data(object)/data(
 
 A comment with no replies has `"comment": false` attribute.
 
-A comment with replies has `"comment": [{...}, {...}, ...]` attribute. Each object in the list has the same structure as the parent comment. Example:
+A comment with replies has `"comment": [{...}, {...}, ...]` attribute. Each object in the list has the same structure as the parent comment. The `rootid` field is the parent comment ID. Example:
 
 ```json
 {
@@ -80,16 +80,7 @@ A comment with replies has `"comment": [{...}, {...}, ...]` attribute. Each obje
             "restrictOperate": 0,
             "source": "来自北京",
             "comment_badge": [
-                {
-                    "pic_url": "https://h5.sinaimg.cn/upload/1007/25/2019/05/17/feed_icon_poster_identity133low.png",
-                    "name": "blogger",
-                    "length": 1.33,
-                    "actionlog": {
-                        "act_code": "3671",
-                        "ext": "status:author"
-                    },
-                    "scheme": "https://kefu.weibo.com/faqdetail?id=20848"
-                }
+                // snip
             ],
             "user": {
                 // snip
