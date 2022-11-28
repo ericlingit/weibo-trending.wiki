@@ -36,7 +36,7 @@ Note that repeated calls sometimes return posts that have been returned before.
 
 
 
-# Get full text
+# Full text
 
 Sometimes only a snippet of the full text is returned. A snippet ends with an anchor tag enclosing the word "全文", and links to the full post:
 
